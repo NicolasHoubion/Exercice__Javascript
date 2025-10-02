@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        // on crée une bibliotheque de jeux
+
+        const bibliothequeJeux = [
+            {
+                titre: "The Legend of Zelda: Breath of the Wild",
+                annee: 2017,
+                genre: "Action-Aventure",
+                heuresJouees: 85,
+                termine: true,
+                note: 10,
+
+                decrire: function () {
+                    if (this.termine === true) {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous avez terminé le jeu ! `
+                    } else {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous n'avez pas terminé le jeu`
+                    }
+                }, // on décrit le jeu avec une codition qui permet de changé la phrase si on a terminé le jeu ou non
+                ajouterHeures: function (heures) {
+                    this.heuresJouees += heures;
+                }, // on crée une fonction qui permet de rajouter des heures de jeux
+                terminerJeu: function () {
+                    this.termine = !this.termine;
+                } // on change la valeur true en false et false en true avec cette fonction 
+            },
+            {
+                titre: "Hollow Knight",
+                annee: 2017,
+                genre: "Metroidvania",
+                heuresJouees: 45,
+                termine: false,
+                note: 9,
+                decrire: function () {
+                    if (this.termine === true) {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous avez terminé le jeu ! `
+                    } else {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous n'avez pas terminé le jeu`
+                    }
+                },
+                ajouterHeures: function (heures) {
+                    this.heuresJouees += heures;
+                },
+                terminerJeu: function () {
+                    this.termine = !this.termine;
+                }
+            },
+            {
+                titre: "Stardew Valley",
+                annee: 2016,
+                genre: "Simulation",
+                heuresJouees: 120,
+                termine: true,
+                note: 8,
+                decrire: function () {
+                    if (this.termine === true) {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous avez terminé le jeu ! `
+                    } else {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous n'avez pas terminé le jeu`
+                    }
+                },
+                ajouterHeures: function (heures) {
+                    this.heuresJouees += heures;
+                },
+                terminerJeu: function () {
+                    this.termine = !this.termine;
+                }
+            }
+        ];
+
+        // bibliothequeJeux[1].terminerJeu();
+        // passe la completion d'hollow knight en " true "
+
+        bibliothequeJeux.forEach((jeu) => {
+            console.log(jeu.decrire());
+        }); // on boucle la description de chaque jeu qui s'affichera dans la console
+        function ajouterJeu(titre, annee, genre) {
+            const nouveauJeu = {
+                titre: titre,
+                annee: annee,
+                genre: genre,
+                heuresJouees: 0,
+                termine: false,
+                note: 0,
+                decrire: function () {
+                    if (this.termine === true) {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous avez terminé le jeu ! `
+                    } else {
+                        return `${this.titre} sortie en ${this.annee}, vous y avez joué ${this.heuresJouees} vous n'avez pas terminé le jeu`
+                    }
+                },
+                ajouterHeures: function (heures) {
+                    this.heuresJouees += heures;
+                },
+                terminerJeu: function () {
+                    this.termine = !this.termine;
+                }
+            };
+            bibliothequeJeux.push(nouveauJeu); // on envoie dans la biblioteque
+        };// on crée une fonction qui va créer un objet qu'il placera dans la biblioteque
+
+        ajouterJeu("Cyberpunk 2077", 2020, "RPG");
+
+        // Vérifie qu'il est bien ajouté
+        console.log(bibliothequeJeux.length); // Doit afficher 4
+        console.log(bibliothequeJeux[3].decrire()); // Description du nouveau jeu, on met 3 ( alors qu'il y a 4jeux ) car on commence à 0
+
+        const jeuxTermines = bibliothequeJeux.filter(jeux => jeux.termine);
+        console.log(jeuxTermines);
+
+        const meilleurJeu = bibliothequeJeux.reduce((champion, challenger) => {
+            if (challenger.note > champion.note) {
+                return challenger;
+            } else {
+                return champion;
+            }
+        });
+        console.log(meilleurJeu);
+    </script>
+</body>
+
+</html>

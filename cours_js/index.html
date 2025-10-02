@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+<script>
+    let maSuperVariable = "Nicolas";
+    console.log(maSuperVariable);
+    maSuperVariable = 17;
+    console.log(maSuperVariable);
+    let monNombre = 258;
+    const maConstante = "Vert";
+    console.log(monNombre);
+    console.log(maConstante)
+
+    // si je fait
+
+    // maConstante = "Rouge";
+    // console.log(maConstante) erreur car on ne peu pas changé un " const " mais on peu changé un " let "
+
+    // plusieurs variable
+
+    const nom = "Houbion"; // string
+    const anneeDeNaissance = 2007; // number
+    const aimeLeJavaScript = true; //boolean, donc vrai ou faux 
+
+    // afficher les resultats
+
+    console.log(nom);
+    console.log(anneeDeNaissance);
+    console.log(aimeLeJavaScript);
+
+    // verification entre variable différente 
+
+    const nombreDePomme = 5;
+    const texteDePomme = "5";
+    console.log(nombreDePomme === texteDePomme)
+    console.log(nombreDePomme == texteDePomme)
+
+    // opération mathématique 
+
+    console.log("10" - 2 + 3); // 10 - 2 = 8 + 3 = 11 ✅
+
+    console.log("10" + 2 - 3); // "102" - 3 = 99 ✅  
+
+    // fonction additionner
+
+    function additionner(a, b) {
+        return a + b
+    };
+    const addition1 = additionner(6, 12);
+    console.log(addition1)
+    const addition2 = additionner(123, 432);
+    console.log(addition2)
+
+    // fonction multiplier 
+
+    function multiplier(c, d) {
+        return c * d
+    };
+    function monOperation(c, d) {
+        return "multiplication de " + c + " par " + d + " = " + multiplier(c, d);
+    };
+
+    // afficher les resultats
+    const multiplication1 = monOperation(10, 3);
+    console.log(multiplication1)
+    const multiplication2 = monOperation(2, 200);
+    console.log(multiplication2)
+
+    // fonction avec plusieurs choix BOOLEAN
+
+    function calculer(number1, number2, soustraction = false, multiplication = false, division = false) {
+        const resultat = number1 + number2;
+        const resultatSoustraction = number1 - number2;
+        const resultatMultiplication = number1 * number2;
+        const resultatDivision = number1 / number2;
+        if (soustraction) {
+            return `${number1} - ${number2} = ${resultatSoustraction}`;
+        } else if (multiplication) {
+            return `${number1} x ${number2} = ${resultatMultiplication}`;
+        } else if (division) {
+            return `${number1} / ${number2} = ${resultatDivision}`;
+        }
+        return resultat;
+    };
+    // afficher les résultats
+
+    console.log(calculer(10, 15, false, false, false));
+    console.log(calculer(10, 5, true, false, false));
+    console.log(calculer(10, 5, false, true, false));
+    console.log(calculer(10, 15, false, false, true));
+
+    // fonction avec plusieurs choix SWITCH
+
+    function calculerSwitch(number1, number2, operation = "addition") {
+        switch (operation) {
+            case "soustraction":
+                return `${number1} - ${number2} = ${number1 - number2}`;
+            case "multiplication":
+                return `${number1} x ${number2} = ${number1 * number2}`;
+            case "division":
+                return `${number1} / ${number2} = ${number1 / number2}`;
+            default:
+                return `${number1} + ${number2} = ${number1 + number2}`;
+        }
+    };
+
+    // afficher les resultats
+    console.log(calculerSwitch(10, 15));
+    console.log(calculerSwitch(10, 15, "soustraction"));
+    console.log(calculerSwitch(10, 15, "multiplication"));
+    console.log(calculerSwitch(10, 15, "division"));
+
+    // tableaux
+
+    const mesJeuxVideo = ["Hollow Knight", "Undertale", "Nine Sols"];
+    mesJeuxVideo.length;
+    mesJeuxVideo.push("Pokemon");
+    console.log(mesJeuxVideo); // 4
+
+    // boucle sur le tableau 
+
+    mesJeuxVideo.forEach((jeu, index) => {
+        console.log(`jeu ${index + 1}: ${jeu}`);
+    })
+    //transformer les minuscule en majuscule du tableau 
+
+    const jeuxVideoMaj = mesJeuxVideo.map(jeux => jeux.toUpperCase());
+    console.log(jeuxVideoMaj);
+
+    // garder seulement les jeux contenant + de 8 lettres
+    const jeuxVideo8Lettres = mesJeuxVideo.filter(jeu => jeu.length > 8);
+    console.log(jeuxVideo8Lettres);
+
+    //trouver le premier jeux contenant "mon"
+
+    const jeuxVideoWhitMon = mesJeuxVideo.find(mesJeuxVideo => mesJeuxVideo.includes("mon"));
+    console.log(jeuxVideoWhitMon);
+
+    // création d'objet 
+
+    const monJeuPrefere = {
+        titre: "God Of War : Ragnarok",
+        annee: 2022,
+        genre: "aventure",
+        estMultiplayer: false,
+        plateformes: ["PC", "PS4", "PS5", "XBOX"],
+        heuresJouees: 70,
+
+        // decrire le jeu
+
+        decrire: function () {
+            return `${this.titre} (${this.annee}) - ${this.heuresJouees}h jouées`;
+        },
+
+        // ajouter des heures au heures de jeu
+
+        ajouterHeures: function (heures) {
+            this.heuresJouees += heures;
+        }
+    };
+    monJeuPrefere.ajouterHeures(10); // ajout de 10h pour tester la fonction
+    console.log(monJeuPrefere.heuresJouees);
+    console.log(monJeuPrefere.decrire());
+
+    function evaluerJeu(note) {
+        if (note >= 9) {
+            return `super note ! `;
+        } else if (note >= 7) {
+            return `c'est correcte`;
+        } else if (note >= 5) {
+            return `tu peux faire mieux..`;
+        } else {
+            return `echec `
+        }
+    };
+
+    // on teste en vif les different return
+
+    console.log(evaluerJeu(9));
+    console.log(evaluerJeu(7));
+    console.log(evaluerJeu(5));
+    console.log(evaluerJeu(3));
+
+    function verifierAcces(age, estMembre, heure) {
+        if (age >= 18 && estMembre === true) {
+            return `accés autorisé`
+        } else if (age >= 16 && estMembre === true) { // estMembre n'est pas obligé d'etre avec " === true"
+            if (heure >= 20) {
+                return `accés refusé`
+            } else {
+                return `accés limité`
+            }
+        } else if (estMembre === false) { // on peu retiré === false en remplacant " estMembre" par "!estMembre"
+            if (age >= 18) {
+                if (heure >= 22) {
+                    return `accés refusé `
+                } else {
+                    return `accés autorisé`
+                }
+            } else {
+                return `accés refusé `
+            }
+        } else {
+            return `accés refusé `
+        }
+    };
+
+    // Tests :
+    console.log(verifierAcces(25, true, 23));  // "Accès autorisé" (membre majeur)
+    console.log(verifierAcces(17, true, 19));  // "Accès limité" (membre 17 ans avant 20h)
+    console.log(verifierAcces(17, true, 21));  // "Accès refusé" (membre 17 ans après 20h)
+    console.log(verifierAcces(20, false, 21)); // "Accès autorisé" (majeur non-membre avant 22h)
+    console.log(verifierAcces(15, true, 18));  // "Accès refusé" (trop jeune)
+
+
+</script>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const mesJeux = [
+            {
+                titre: "God Of War Ragnarok",
+                annee: 2022,
+                genre: "Aventure",
+                heuresJouees: 70,
+                decrire: function () {
+                    return `${this.titre} (${this.annee}) - ${this.heuresJouees}h`;
+                }
+            },
+            {
+                titre: "Hollow Knight",
+                annee: 2017,
+                genre: "Plateforme",
+                heuresJouees: 45,
+                decrire: function () {
+                    return `${this.titre} (${this.annee}) - ${this.heuresJouees}h`;
+                }
+            },
+            {
+                titre: "Undertale",
+                annee: 2015,
+                genre: "RPG",
+                heuresJouees: 60,
+                decrire: function () {
+                    return `${this.titre} (${this.annee}) - ${this.heuresJouees}h`;
+                }
+            }
+        ];
+
+        // 1. Utilise .map() pour créer un tableau des descriptions
+        // 2. Utilise .filter() pour garder seulement les jeux > 50h
+        // 3. Affiche les résultats
+
+        //.map()
+
+        const descriptions = mesJeux.map(jeux => jeux.decrire()); // on va chercher a juste mettre la description de chacun
+        console.log(descriptions); // il va prendre chaque jeu de " mesJeux" un par un et afficher la description ( le jeux.decrire) 
+
+        //.filter()
+        
+        const jeux50h = mesJeux.filter(jeux => jeux.heuresJouees > 50); // jeux au dessus de 50 dans " heuresJouees"
+        console.log(jeux50h)
+    </script>
+</body>
+
+</html>

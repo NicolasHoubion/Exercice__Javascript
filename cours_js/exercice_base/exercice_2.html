@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const bibliothequeJeux = [
+            {
+                titre: "The Legend of Zelda: Breath of the Wild",
+                annee: 2017,
+                genre: "Action-Aventure",
+                heuresJouees: 85,
+                termine: true,
+                note: 10
+            },
+            {
+                titre: "Hollow Knight",
+                annee: 2017,
+                genre: "Metroidvania",
+                heuresJouees: 45,
+                termine: false,
+                note: 9
+            },
+            {
+                titre: "Stardew Valley",
+                annee: 2016,
+                genre: "Simulation",
+                heuresJouees: 120,
+                termine: true,
+                note: 8
+            },
+            {
+                titre: "Cyberpunk 2077",
+                annee: 2020,
+                genre: "RPG",
+                heuresJouees: 60,
+                termine: true,
+                note: 7
+            },
+            {
+                titre: "Super Mario Odyssey",
+                annee: 2017,
+                genre: "Plateforme",
+                heuresJouees: 25,
+                termine: false,
+                note: 6
+            }
+        ];
+
+        function obtenirStats(bibli) {
+            const totalJeux = bibli.length;
+            const totalnote = bibli.map(jeu => jeu.note)
+            const notemoyenne = totalnote.reduce() / totalJeux;
+            return `il y a ${totalJeux} jeux pour une note total de ${notemoyenne}`
+
+        }
+        obtenirStats(bibliothequeJeux);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const ListeJeux = [
+            {
+                titre: `Hollow Knight`,
+                sortie: 2017,
+                genre: `metroidvania`
+            },
+            {
+                titre: `Undertale`,
+                sortie: 2015,
+                genre: `rpg`
+            },
+            {
+                titre: `Pokemon Rouge`,
+                sortie: 1996,
+                genre: `rpg`
+            },
+            {
+                titre: `God of War: Ragnaök`,
+                sortie: 2022,
+                genre: `aventure`
+            }, {
+                titre: `Call Of Duty`,
+                sortie: 2003,
+                genre: `fps`
+            },
+            {
+                titre: `Hollow Knight: Silksong`,
+                sortie: 2025,
+                genre: `metroidvania`
+            },
+            {
+                titre: `Super Mario Odyssey`,
+                sortie: 2017,
+                genre: `plate-forme`
+            },
+            {
+                titre: `Genshin Impact`,
+                sortie: 2020,
+                genre: `rpg`
+            }
+        ];
+
+        function rechercherJeux(term) {
+            const jeuxTerm = ListeJeux.filter(jeu => jeu.titre.includes(term) || jeu.genre.includes(term) || jeu.sortie.toString().includes(term)); // || est la meme signification que " ou ", ici on recherche donc un "term" grace a son titre OU sa sortie OU son genre
+            return jeuxTerm;
+        };
+
+        console.log(rechercherJeux("rpg"));
+        console.log(rechercherJeux("Knight"));
+        console.log(rechercherJeux(2017));
+    </script>
+</body>
+
+</html>

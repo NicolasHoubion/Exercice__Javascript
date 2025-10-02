@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        p{
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+
+<head>
+    <title>Mon Calculateur</title>
+</head>
+
+<body>
+    <h1>Calculateur JavaScript</h1>
+    <p id="addition">
+    </p>
+    <p id="soustraction">
+    </p>
+    <p id="multiplication">
+    </p>
+    <p id="division">
+    </p>
+    <script>
+        const nombre1 = Number(prompt("Entrez le premier nombre :"));
+        const nombre2 = Number(prompt("Entrez le deuxième nombre :"));
+        const addition = nombre1 + nombre2;
+        const soustraction = nombre1 - nombre2;
+        const multiplication = nombre1 * nombre2;
+        const division = nombre1 / nombre2;
+        console.log(addition)
+        document.getElementById("addition").innerHTML = "addition : " + addition;
+        document.getElementById("soustraction").innerHTML = "soustraction : " + soustraction;
+        document.getElementById("multiplication").innerHTML = "multiplication : " + multiplication;
+        document.getElementById("division").innerHTML = "division : " + division;
+    </script>
+</body>
+
+</html>
